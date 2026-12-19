@@ -1,0 +1,18 @@
+# nginx image substitutes ${STORAGE_HOST} / ${STORAGE_PORT} from the environment at startup.
+server {
+    listen 80;
+    client_max_body_size 20m;
+
+    # directory / application requests
+    location / {
+        proxy_pass http://app:5000;
+        proxy_set_header Host $host;
+    }
+
+    # photo bytes: browser only ever talks to the proxy; proxy forwards to Machine B
+    location /store/ {
+        proxy_pass http://${STORAGE_HOST}:${STORAGE_PORT}/photos/;
+        proxy_set_header Host $host;
+        proxy_read_timeout 15s;
+    }
+}
