@@ -1,5 +1,3 @@
-# haystack-lite
-Distributed Photo Storage System using Docker, Flask, MongoDB, Redis and NGINX.
 # Haystack-lite (Lab 3)
 
 ## Layout
